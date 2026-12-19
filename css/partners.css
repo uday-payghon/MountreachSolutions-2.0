@@ -1,0 +1,515 @@
+/* ==========================================================================
+   Mountreach Solutions — Partners & Collaborations Dual-Row Marquee
+   Strictly scoped to #mr-partners.
+   ========================================================================== */
+
+#mr-partners {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(54px, 5.5vw, 84px) 0 clamp(58px, 6vw, 88px);
+  background:
+    radial-gradient(ellipse 58% 60% at 18% 12%, rgba(56, 189, 248, 0.14), transparent 68%),
+    radial-gradient(ellipse 52% 55% at 86% 88%, rgba(7, 92, 233, 0.11), transparent 68%),
+    linear-gradient(180deg, #ffffff 0%, #f1f7ff 52%, #f8fbff 100%);
+  border-block: 1px solid #dbe6f2;
+  color: #081b39;
+}
+
+/* Header row */
+#mr-partners .mp-p-head {
+  width: min(90%, 1390px);
+  margin: 0 auto clamp(30px, 3.6vw, 46px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+}
+
+#mr-partners .mp-p-title-wrap {
+  max-width: 680px;
+}
+
+#mr-partners .mp-p-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: #075ce9;
+  margin-bottom: 10px;
+}
+
+#mr-partners .mp-p-eyebrow::before {
+  content: '';
+  width: 34px;
+  height: 2px;
+  background: currentColor;
+}
+
+#mr-partners .mp-p-heading {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.1vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: #081b39;
+}
+
+#mr-partners .mp-p-subtitle {
+  margin: 10px 0 0;
+  font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  color: #485c73;
+  line-height: 1.55;
+}
+
+/* Header actions: Proposed badge + confirmed MoU chip + Pause/Play button */
+#mr-partners .mp-p-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#mr-partners .mp-p-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #1e40af;
+  background: rgba(7, 92, 233, 0.08);
+  border: 1px solid rgba(7, 92, 233, 0.22);
+}
+
+#mr-partners .mp-p-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #075ce9;
+}
+
+#mr-partners .mp-p-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #081b39;
+  background: #ffffff;
+  border: 1px solid #c7d4e5;
+  box-shadow: 0 4px 12px rgba(7, 30, 65, 0.06);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#mr-partners .mp-p-toggle:hover {
+  border-color: #075ce9;
+  color: #075ce9;
+  box-shadow: 0 6px 16px rgba(7, 92, 233, 0.14);
+}
+
+#mr-partners .mp-p-toggle:focus-visible {
+  outline: 2px solid #075ce9;
+  outline-offset: 3px;
+}
+
+#mr-partners .mp-p-toggle svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* Marquee wrapper with smooth horizontal edge fade */
+#mr-partners .mp-p-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+
+#mr-partners .mp-p-row-label {
+  width: min(90%, 1390px);
+  margin: 0 auto -6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #536682;
+}
+
+#mr-partners .mp-p-row-label .mp-p-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #475569;
+  text-transform: none;
+}
+
+#mr-partners .mp-p-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 10px 0 12px;
+}
+
+#mr-partners .mp-p-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+#mr-partners .mp-p-set {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+  flex-shrink: 0;
+}
+
+/* Opposite linear infinite loops */
+#mr-partners .mp-p-track.is-rtl {
+  animation: mpPartnersRTL 35s linear infinite;
+}
+
+#mr-partners .mp-p-track.is-ltr {
+  animation: mpPartnersLTR 40s linear infinite;
+}
+
+/* Pause individual row on hover */
+#mr-partners .mp-p-viewport:hover .mp-p-track {
+  animation-play-state: paused;
+}
+
+/* Global pause via Pause/Play button */
+#mr-partners.is-paused .mp-p-track {
+  animation-play-state: paused;
+}
+
+@keyframes mpPartnersRTL {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes mpPartnersLTR {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+/* Logo Card (~200px × 90px, 16px radius) */
+#mr-partners .mp-p-card {
+  position: relative;
+  flex: 0 0 200px;
+  width: 200px;
+  height: 90px;
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 42, 84, 0.09);
+  box-shadow: 0 6px 20px rgba(7, 30, 65, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  color: #081b39;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#mr-partners .mp-p-card:hover {
+  transform: translateY(-5px) scale(1.08);
+  border-color: rgba(7, 92, 233, 0.38);
+  box-shadow:
+    0 16px 34px rgba(7, 92, 233, 0.16),
+    0 0 0 4px rgba(56, 189, 248, 0.14);
+  z-index: 4;
+  color: #081b39;
+}
+
+#mr-partners .mp-p-card:focus-visible {
+  outline: 2px solid #075ce9;
+  outline-offset: 3px;
+  z-index: 4;
+}
+
+#mr-partners .mp-p-card.is-dark-logo {
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  border-color: rgba(15, 23, 42, 0.55);
+  color: #ffffff;
+}
+
+#mr-partners .mp-p-card.is-dark-logo:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #ffffff;
+}
+
+/* Confirmed Academic MoU card highlight */
+#mr-partners .mp-p-card.is-confirmed {
+  border-color: rgba(7, 92, 233, 0.4);
+  background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+  box-shadow: 0 8px 24px rgba(7, 92, 233, 0.11);
+}
+
+#mr-partners .mp-p-mou-dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 0.54rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+#mr-partners .mp-p-card img {
+  display: block;
+  max-width: 100%;
+  max-height: 46px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+#mr-partners .mp-p-card.is-wide-logo {
+  padding: 10px 14px;
+}
+
+#mr-partners .mp-p-card.is-wide-logo img {
+  max-width: 100%;
+  max-height: 62px;
+  border-radius: 6px;
+}
+
+/* Clean typographic wordmark for institutions / brands without local logo */
+#mr-partners .mp-p-text {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.24;
+  text-align: center;
+  color: #102a52;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#mr-partners .mp-p-text.is-brand {
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0f172a;
+}
+
+#mr-partners .mp-p-emblem-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 100%;
+}
+
+#mr-partners .mp-p-emblem-wrap img {
+  max-width: 48px;
+  max-height: 48px;
+  flex-shrink: 0;
+  border-radius: 6px;
+}
+
+#mr-partners .mp-p-emblem-wrap span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: #1e3a5f;
+  text-align: left;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#mr-partners .mp-p-card.is-dark-logo .mp-p-emblem-wrap span {
+  color: #e2e8f0;
+}
+
+/* Hover tooltip displaying full organization name */
+#mr-partners .mp-p-card::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: #081b39;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 20px rgba(8, 27, 57, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 10;
+}
+
+#mr-partners .mp-p-card:hover::after,
+#mr-partners .mp-p-card:focus-visible::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Confirmed Academic MoU footer note preserving original link */
+#mr-partners .mp-p-foot {
+  width: min(90%, 1390px);
+  margin: 22px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(7, 30, 65, 0.08);
+  font-size: 0.85rem;
+  color: #485c73;
+}
+
+#mr-partners .mp-p-mou-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #075ce9;
+}
+
+#mr-partners .mp-p-mou-link:hover {
+  color: #0649be;
+  text-decoration: underline;
+}
+
+#mr-partners .mp-p-mou-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #065f46;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+#mr-partners .mp-p-note {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+/* Responsive sizing: ~6–7 desktop, ~4 tablet, ~2–3 mobile */
+@media (max-width: 1024px) {
+  #mr-partners .mp-p-card {
+    flex: 0 0 185px;
+    width: 185px;
+    height: 84px;
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 740px) {
+  #mr-partners {
+    padding: 44px 0 48px;
+  }
+
+  #mr-partners .mp-p-head {
+    align-items: flex-start;
+  }
+
+  #mr-partners .mp-p-set {
+    gap: 16px;
+    padding-right: 16px;
+  }
+
+  #mr-partners .mp-p-card {
+    flex: 0 0 156px;
+    width: 156px;
+    height: 76px;
+    padding: 10px 12px;
+    border-radius: 14px;
+  }
+
+  #mr-partners .mp-p-card img {
+    max-height: 36px;
+  }
+
+  #mr-partners .mp-p-emblem-wrap img {
+    max-width: 34px;
+    max-height: 34px;
+  }
+
+  #mr-partners .mp-p-emblem-wrap span {
+    font-size: 0.62rem;
+  }
+
+  #mr-partners .mp-p-text {
+    font-size: 0.72rem;
+  }
+
+  #mr-partners .mp-p-row-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  #mr-partners .mp-p-marquee {
+    mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  }
+
+  #mr-partners .mp-p-card::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mr-partners .mp-p-track.is-rtl,
+  #mr-partners .mp-p-track.is-ltr {
+    animation: none !important;
+  }
+
+  #mr-partners .mp-p-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #mr-partners .mp-p-set[aria-hidden='true'] {
+    display: none;
+  }
+}

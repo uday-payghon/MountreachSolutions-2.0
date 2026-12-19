@@ -1,0 +1,534 @@
+/* ==========================================================================
+   Mountreach Solutions — Client Products Section (Scoped)
+   All selectors are strictly scoped to #mr-products and #mpModal.
+   ========================================================================== */
+
+#mr-products {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f4f9ff;
+  color: var(--ink);
+  padding: clamp(68px, 7vw, 118px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Cool light behind the showcase */
+#mr-products .mp-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 66% 65% at 9% 8%, #e0efff, transparent 82%),
+    radial-gradient(ellipse 49% 62% at 99% 34%, #d3f5ee, transparent 82%);
+}
+
+/* Faded grid on the edge of the showcase */
+#mr-products .mp-hex {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(#31628b1c 1px, transparent 1px), linear-gradient(90deg, #31628b1c 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: radial-gradient(ellipse 56% 380px at 100% 0%, #000, transparent 90%);
+}
+
+#mr-products .mp-head {
+  width: min(88%, 1320px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px 30px;
+  flex-wrap: wrap;
+  margin: 0 auto clamp(30px, 3.5vw, 54px);
+}
+
+#mr-products .mp-heading {
+  margin: 0;
+}
+
+#mr-products .mp-subtitle {
+  margin: 16px 0 0;
+  max-width: 44em;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.58;
+  color: #415d74;
+}
+
+#mr-products .mp-disclosure {
+  display: inline-block;
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #354f69;
+  background: #f6fcff;
+  border: 1px solid #cfdfed;
+}
+
+/* 2-Column Large Landscape Grid */
+#mr-products .mp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(88%, 1320px);
+  gap: clamp(16px, 2.2vw, 32px);
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* Base Product Card */
+#mr-products .mp-card {
+  container-type: inline-size;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  padding: 0 6%;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background:
+    radial-gradient(circle at 77% 50%, color-mix(in srgb, var(--mp-accent) 22%, transparent), transparent 52%),
+    #0b2039;
+  color: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 14px 30px #0f31552b;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.4s ease;
+  transition-delay: var(--mp-delay, 0ms);
+}
+
+#mr-products .mp-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Cursor-following radial glow overlay */
+#mr-products .mp-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--mp-accent) 26%, transparent),
+    transparent 65%
+  );
+  transition: opacity 0.35s ease;
+}
+
+#mr-products .mp-card:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--mp-accent) 62%, rgba(255, 255, 255, 0.25));
+  box-shadow:
+    0 22px 44px #0f31553c,
+    0 0 36px color-mix(in srgb, var(--mp-accent) 18%, transparent);
+  color: #ffffff;
+}
+
+#mr-products .mp-card:hover::before {
+  opacity: 1;
+}
+
+#mr-products .mp-card:focus-visible {
+  opacity: 1;
+  transition-delay: 0ms;
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* Full orange gradient featured card (FreshBite) */
+#mr-products .mp-card.mp-feature {
+  background: linear-gradient(145deg, #ffdb91 0%, #f4a954 57%, #ed8e48 100%);
+  color: #2c1608;
+  border-color: rgba(255, 232, 185, 0.42);
+}
+
+#mr-products .mp-card.mp-feature::before {
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.28), transparent 65%);
+}
+
+#mr-products .mp-card.mp-feature:hover {
+  color: #2c1608;
+  border-color: rgba(255, 244, 214, 0.85);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.56), 0 0 42px rgba(255, 165, 56, 0.35);
+}
+
+/* Left Content Column */
+#mr-products .mp-client {
+  position: absolute;
+  top: 9%;
+  left: 6%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: max(11px, 2.2cqw);
+  font-weight: 600;
+  color: #d4d4d8;
+}
+
+#mr-products .mp-client::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mp-accent);
+  box-shadow: 0 0 10px var(--mp-accent);
+}
+
+#mr-products .mp-card.mp-feature .mp-client {
+  color: rgba(44, 22, 8, 0.85);
+}
+
+#mr-products .mp-card.mp-feature .mp-client::before {
+  background: #321b10;
+  box-shadow: none;
+}
+
+#mr-products .mp-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 54%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 6%;
+}
+
+#mr-products .mp-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 6.4cqw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+#mr-products .mp-title b {
+  font-weight: inherit;
+  color: var(--mp-accent);
+}
+
+#mr-products .mp-card.mp-feature .mp-title,
+#mr-products .mp-card.mp-feature .mp-title b {
+  color: #2c1608;
+}
+
+#mr-products .mp-category {
+  margin: 1.8cqw 0 3.4cqw;
+  font-size: max(12px, 2.4cqw);
+  font-weight: 500;
+  color: #c7c6c9;
+  line-height: 1.3;
+}
+
+#mr-products .mp-card.mp-feature .mp-category {
+  color: rgba(44, 22, 8, 0.82);
+}
+
+#mr-products .mp-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6cqw;
+  font-size: max(12px, 2.25cqw);
+  font-weight: 700;
+  color: inherit;
+}
+
+#mr-products .mp-arrow {
+  display: grid;
+  place-items: center;
+  width: max(28px, 5.2cqw);
+  height: max(28px, 5.2cqw);
+  border-radius: 50%;
+  background: var(--mp-accent);
+  color: #0b0b0e;
+  font-size: max(14px, 2.4cqw);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+#mr-products .mp-card.mp-feature .mp-arrow {
+  background: #2c1608;
+  color: #ffffff;
+}
+
+#mr-products .mp-card:hover .mp-arrow {
+  transform: translateX(4px) scale(1.06);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--mp-accent) 55%, transparent);
+}
+
+/* Transparent 3D Product Image (45–50% card width) */
+#mr-products .mp-image {
+  position: absolute;
+  right: 2%;
+  top: 5%;
+  z-index: 1;
+  width: 48%;
+  height: 90%;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.48));
+  animation: mpFloat 6.2s ease-in-out infinite;
+  animation-delay: var(--mp-float-delay, 0s);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+#mr-products .mp-card:hover .mp-image {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.065);
+}
+
+@keyframes mpFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ==========================================================================
+   Product Details Modal (#mpModal)
+   ========================================================================== */
+#mpModal {
+  width: min(92vw, 760px);
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  overflow: auto;
+  background: var(--ink);
+  color: #f8fafc;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+}
+
+#mpModal::backdrop {
+  background: rgba(4, 4, 8, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+#mpModal .mp-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #e2e8f0;
+  background: rgba(15, 15, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+#mpModal .mp-modal-close:hover {
+  background: #ffffff;
+  color: #09090b;
+}
+
+#mpModal .mp-modal-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 240px;
+  padding: 28px 32px;
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--mp-accent, #ffac62) 28%, transparent), transparent 64%),
+    #0b0b0e;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#mpModal .mp-modal-hero img {
+  max-width: 320px;
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.55));
+}
+
+#mpModal .mp-modal-body {
+  padding: 28px 32px 32px;
+}
+
+#mpModal .mp-modal-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mp-accent, #ffac62);
+}
+
+#mpModal .mp-modal-meta span.mp-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+#mpModal .mp-modal-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+#mpModal .mp-modal-title b {
+  color: var(--mp-accent, #ffac62);
+  font-weight: inherit;
+}
+
+#mpModal .mp-modal-desc {
+  margin: 14px 0 20px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+}
+
+#mpModal .mp-modal-features-label {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+#mpModal .mp-modal-features {
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+#mpModal .mp-modal-features li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.92rem;
+  color: #e2e8f0;
+}
+
+#mpModal .mp-modal-features li::before {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--mp-accent, #ffac62) 22%, transparent);
+  color: var(--mp-accent, #ffac62);
+}
+
+#mpModal .mp-modal-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+#mpModal .mp-modal-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0b0b0e;
+  background: var(--mp-accent, #ffac62);
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+#mpModal .mp-modal-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  color: #0b0b0e;
+}
+
+#mpModal .mp-modal-note {
+  margin: 0 0 0 auto;
+  font-size: 0.76rem;
+  color: #94a3b8;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  #mr-products .mp-head,
+  #mr-products .mp-grid {
+    width: min(90%, 640px);
+  }
+
+  #mr-products .mp-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  #mr-products .mp-card {
+    aspect-ratio: 16 / 10;
+    padding: 0 5.5%;
+  }
+
+  #mr-products .mp-image {
+    width: 45%;
+  }
+
+  #mpModal .mp-modal-body {
+    padding: 22px 20px 26px;
+  }
+
+  #mpModal .mp-modal-features {
+    grid-template-columns: 1fr;
+  }
+
+  #mpModal .mp-modal-note {
+    margin: 4px 0 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mr-products .mp-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  #mr-products .mp-image,
+  #mr-products .mp-card:hover .mp-image {
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,783 @@
+/* ==========================================================================
+   Mountreach Solutions — Hero Film & Motion Stylesheet
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Base Hero Backdrop & Canvas
+   -------------------------------------------------------------------------- */
+.hero {
+  isolation: isolate;
+  overflow: hidden;
+  background: #071b34;
+}
+
+.hero::before {
+  background: url('../assets/images/hero/peak.webp') 64% center / cover;
+  z-index: -3;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: linear-gradient(90deg, #061529 0%, rgba(6, 21, 41, 0.84) 25%, rgba(6, 21, 41, 0.22) 58%, transparent 80%),
+    linear-gradient(0deg, rgba(5, 16, 33, 0.94), transparent 38%);
+}
+
+.hero[data-chapter='0'] {
+  background: radial-gradient(ellipse at 86% 24%, #1b6090, #112f53 46%, #08182e 82%);
+}
+
+.hero:is([data-chapter='0'], [data-chapter='1'])::before {
+  opacity: 0.15;
+}
+
+.hero:not([data-chapter])::before,
+.hero[data-chapter='2']::before {
+  animation: summitDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes summitDrift {
+  from { transform: scale(1); }
+  to { transform: scale(1.055); }
+}
+
+.hero.paused::before {
+  animation-play-state: paused;
+}
+
+.hero.paused * {
+  animation-play-state: paused !important;
+}
+
+#lights {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.65;
+}
+
+.hero[data-chapter='2'] #lights {
+  opacity: 0.2;
+}
+
+.hero .stage {
+  min-height: calc(100svh - 84px);
+}
+
+.hero .label {
+  width: fit-content;
+  padding: 6px 12px;
+  border: 1px solid rgba(161, 244, 226, 0.32);
+  border-radius: 999px;
+  background: rgba(10, 34, 59, 0.84);
+  color: var(--mint);
+  font-weight: 800;
+}
+
+.hero .label::before {
+  background: currentColor;
+  box-shadow: 0 0 12px rgba(161, 244, 226, 0.7);
+}
+
+.hero h1:not(.numberTitle) {
+  font-size: clamp(3.6rem, 7vw, 7.5rem);
+  line-height: 0.99;
+  font-weight: 800;
+  margin: 22px 0;
+  letter-spacing: -0.07em;
+}
+
+.hero p {
+  max-width: 35ch;
+}
+
+#film {
+  position: absolute;
+  inset: 0 0 0 52%;
+  pointer-events: none;
+  perspective: 1400px;
+}
+
+#intro {
+  position: relative;
+  max-width: 54%;
+}
+
+.hero h1 span {
+  background-image: linear-gradient(100deg, #a1f4e2 8%, #8cc9ff 95%);
+}
+
+.hero .btn:not(.ghost) {
+  color: #09243a;
+  background: var(--mint);
+}
+
+.hero .btn:not(.ghost):hover {
+  background: #ddfff7;
+}
+
+.hero .ghost {
+  background: rgba(6, 25, 50, 0.76);
+  border-color: #7d9eb9;
+}
+
+.hero .ghost:hover {
+  background: #193b59;
+  color: #ffffff;
+  border-color: var(--ice);
+}
+
+.controls {
+  z-index: 3;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid rgba(185, 219, 250, 0.25);
+  border-radius: 999px;
+  background: rgba(7, 25, 46, 0.82);
+}
+
+.controls button {
+  border-color: rgba(185, 219, 250, 0.32);
+}
+
+.controls .track {
+  border-radius: 10px;
+  overflow: hidden;
+  height: 3px;
+}
+
+/* Playback Controls */
+.controls #play::after {
+  transform: none;
+  margin: 0;
+  border: solid currentColor;
+  border-width: 0 3px;
+  width: 5px;
+  height: 14px;
+}
+
+.controls #play.stopped::after {
+  border-width: 8px 0 8px 12px;
+  border-color: transparent transparent transparent currentColor;
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+}
+
+.track div {
+  width: 100%;
+  transform-origin: left;
+  transition: none;
+  background: linear-gradient(90deg, #85bbff, var(--mint));
+}
+
+/* --------------------------------------------------------------------------
+   Brand Emblem Scene (Chapter 2)
+   -------------------------------------------------------------------------- */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform-style: preserve-3d;
+}
+
+.emblem {
+  position: relative;
+  width: clamp(48px, 6vw, 84px);
+  filter: drop-shadow(0 12px 30px rgba(0, 20, 42, 0.6)) drop-shadow(0 0 24px rgba(41, 238, 255, 0.21));
+  animation: float 7.8s ease-in-out infinite;
+}
+
+.logoScene {
+  place-items: end;
+  padding-bottom: 9%;
+}
+
+.emblem img {
+  display: block;
+  width: 100%;
+}
+
+.emblem div {
+  position: absolute;
+  inset: 0;
+  mask: url('../assets/images/brand/mark.svg') center / contain no-repeat;
+  -webkit-mask: url('../assets/images/brand/mark.svg') center / contain no-repeat;
+  background: linear-gradient(115deg, transparent 39%, rgba(201, 255, 249, 0.25) 46%, rgba(255, 255, 255, 0.6) 49%, transparent 54%) 110% 0 / 350% 100%;
+  animation: sheen 7.8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(1%) rotateY(-10deg); }
+  50% { transform: translateY(-3%) rotateY(9deg); }
+}
+
+@keyframes sheen {
+  0%, 14% { background-position: 110% 0; }
+  54%, 100% { background-position: -15% 0; }
+}
+
+/* --------------------------------------------------------------------------
+   Core Services 3D Drum (Chapter 0)
+   -------------------------------------------------------------------------- */
+.numberTitle {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 30px);
+}
+
+.numberTitle b {
+  font-size: clamp(9rem, 14vw, 16rem);
+  line-height: 0.98;
+  letter-spacing: -0.07em;
+  font-weight: 800;
+  background: linear-gradient(145deg, #e1fff8, #a1f4e2 48%, #70aeff 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  transform: skewX(-6deg);
+  padding: 0 0.09em 0.065em 0;
+}
+
+.hero .numberTitle span {
+  font-size: clamp(2.45rem, 4.05vw, 4.5rem);
+  line-height: 1.07;
+  letter-spacing: -0.05em;
+  background: none;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.hero[data-chapter='0'] p {
+  max-width: min(28em, 42vw);
+}
+
+.hero[data-chapter='0'] #film {
+  perspective: 1300px;
+  display: grid;
+  place-items: center;
+  mask-image: linear-gradient(transparent, black 12% 87%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, black 12% 87%, transparent);
+}
+
+.reel {
+  width: min(29vw, 465px);
+  aspect-ratio: 1.64;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateZ(-9deg) rotateY(-14deg) rotateX(3deg);
+}
+
+.tile {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.7vw, 29px);
+  border: 2px solid rgba(201, 237, 255, 0.8);
+  box-shadow: 0 6px 23px rgba(0, 19, 49, 0.55), inset 0 0 18px rgba(122, 223, 255, 0.24);
+  display: flex;
+  align-items: flex-end;
+  padding: 7%;
+  background: #071e3a;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 25, 57, 0.08) 0%, rgba(3, 20, 42, 0.22) 38%, rgba(1, 14, 32, 0.92) 100%);
+}
+
+.tile-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: saturate(1.12) contrast(1.06);
+}
+
+.tile span {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(1.35rem, 2.1vw, 2.65rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  text-shadow: 0 4px 18px rgba(0, 12, 28, 0.75);
+}
+
+/* --------------------------------------------------------------------------
+   Blueprint Grid & Human + AI Sequence (Chapter 1)
+   -------------------------------------------------------------------------- */
+.hero[data-chapter='1'] {
+  background: radial-gradient(ellipse at 30% 30%, #1a507b, #102c49 50%, #08182e 92%);
+}
+
+.hero[data-chapter='1']::after {
+  background: linear-gradient(0deg, #08182e, transparent 62%);
+}
+
+.hero[data-chapter='1'] .stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(600px, 49vw, 780px);
+  padding: 2.5rem 0 4.5rem;
+}
+
+.hero[data-chapter='1'] #intro {
+  display: none;
+}
+
+.hero[data-chapter='1'] #film {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  min-height: clamp(460px, 62vh, 580px);
+  z-index: 2;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  perspective: none;
+}
+
+.gridBrand {
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.gridBrand img {
+  width: 34px;
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(82, 222, 255, 0.45));
+}
+
+.gridBrand span {
+  display: grid;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.gridBrand small {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: #8ee4ff;
+  margin-top: 2px;
+}
+
+.autonomyStage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(380px, 52vh, 470px);
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.autonomyIntro {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(0.96);
+  pointer-events: none;
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.autonomyIntro.on {
+  opacity: 1;
+  transform: none;
+}
+
+.tcsFive {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: left;
+  user-select: none;
+}
+
+.tcsFive b {
+  font-size: clamp(10rem, 17vw, 15rem);
+  line-height: 0.82;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  background: linear-gradient(145deg, #e1fff8, #a1f4e2 48%, #70aeff 92%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  transform: skewX(-7deg);
+  filter: drop-shadow(0 12px 32px rgba(245, 155, 0, 0.28));
+  padding-right: 0.06em;
+}
+
+.tcsFive span {
+  font-size: clamp(1.45rem, 2.45vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: #f3f9ff;
+  margin-left: -0.35em;
+  margin-top: 1.9em;
+  text-shadow: 0 4px 24px rgba(0, 18, 40, 0.65);
+  position: relative;
+  z-index: 1;
+}
+
+/* Circular Image Orbit + Active Editorial Panel */
+.autonomyShowcase {
+  grid-area: 1 / 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(280px, 430px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 7rem);
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.autonomyShowcase.on {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.orbitHub {
+  position: relative;
+  width: clamp(280px, 31vw, 410px);
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  place-items: center;
+}
+
+.orbitTrack {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbitTrack.outer {
+  inset: 7%;
+  border: 1.5px dashed rgba(132, 224, 255, 0.38);
+  animation: orbitSpinSlow 42s linear infinite;
+}
+
+.orbitTrack.inner {
+  inset: 23%;
+  border: 1px solid rgba(255, 209, 106, 0.24);
+  box-shadow: inset 0 0 36px rgba(56, 190, 255, 0.14);
+}
+
+@keyframes orbitSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.orbitCore {
+  position: relative;
+  z-index: 2;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(circle at 30% 25%, rgba(28, 128, 196, 0.72), rgba(4, 26, 56, 0.92));
+  border: 1.5px solid rgba(145, 232, 255, 0.55);
+  box-shadow: 0 0 42px rgba(56, 198, 255, 0.32), inset 0 0 24px rgba(120, 232, 255, 0.2);
+}
+
+.orbitCore img {
+  width: 44%;
+  height: auto;
+  filter: drop-shadow(0 0 12px rgba(114, 246, 236, 0.6));
+}
+
+.orbitCore span {
+  font-size: clamp(0.62rem, 0.78vw, 0.74rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #bceeff;
+}
+
+.orbitNode {
+  position: absolute;
+  width: clamp(76px, 8.2vw, 108px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 0;
+  overflow: visible;
+  cursor: pointer;
+  border: 2.5px solid rgba(145, 232, 255, 0.55);
+  background: #041d3d;
+  box-shadow: 0 14px 32px rgba(0, 12, 30, 0.55);
+  opacity: 0.72;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.35s ease;
+  will-change: transform;
+}
+
+.orbitNode img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.orbitNode .nodeNum {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #08305e;
+  border: 1.5px solid rgba(145, 232, 255, 0.65);
+  color: #e8f6ff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.orbitNode:hover {
+  opacity: 0.96;
+  border-color: #9ee8ff;
+}
+
+.orbitNode[aria-pressed='true'] {
+  opacity: 1;
+  border-color: #ffd16a;
+  box-shadow: 0 0 0 6px rgba(255, 209, 106, 0.18), 0 0 36px rgba(255, 198, 72, 0.55), 0 18px 40px rgba(0, 12, 30, 0.65);
+}
+
+.orbitNode[aria-pressed='true'] .nodeNum {
+  background: linear-gradient(135deg, #ffe28c, #ffad28);
+  border-color: #fff2be;
+  color: #041933;
+}
+
+.orbitNode:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 5px;
+}
+
+/* Right-side crisp single-level text */
+.autonomyBeat {
+  max-width: 560px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.beatStep {
+  font-size: clamp(0.8rem, 0.95vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: #ffd16a;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 16px rgba(0, 18, 42, 0.7);
+}
+
+.beatTitle {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.4vw, 3.85rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  text-shadow: 0 8px 34px rgba(0, 16, 38, 0.55);
+}
+
+.beatDesc {
+  margin: 0;
+  max-width: 30em;
+  font-size: clamp(1rem, 1.32vw, 1.24rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: rgba(232, 244, 255, 0.92);
+  text-shadow: 0 2px 20px rgba(0, 16, 38, 0.65);
+}
+
+.beatPips {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.pip {
+  width: 32px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pip span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(200, 232, 255, 0.28);
+  transition: background 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.pip.done span {
+  background: rgba(255, 209, 106, 0.55);
+}
+
+.pip[aria-pressed='true'] span {
+  background: #ffd16a;
+  box-shadow: 0 0 12px rgba(255, 209, 106, 0.85);
+  transform: scaleY(1.6);
+}
+
+.pip:hover span {
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.pip:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Hero Overrides
+   -------------------------------------------------------------------------- */
+@media (max-width: 1000px) {
+  .hero h1 { font-size: 5.4vw; }
+  .hero p { max-width: 100%; }
+  .hero .btn { padding: 0 18px; }
+}
+
+@media (max-width: 740px) {
+  #film {
+    inset: 0 0 auto;
+    height: 235px;
+  }
+
+  .hero {
+    background: radial-gradient(ellipse at 55% 20%, #0c4967, #041933 45%, #020d20);
+  }
+
+  .hero .stage {
+    padding: 222px 0 100px;
+    min-height: max(630px, calc(100svh - 68px));
+    align-items: flex-start;
+  }
+
+  .hero::before { background-position: 71% top; background-size: auto 76%; background-repeat: no-repeat; }
+  .hero::after {
+    background: linear-gradient(0deg, #071b34 11%, #071b34 26%, rgba(7, 27, 52, 0.82) 49%, rgba(7, 27, 52, 0.04) 85%);
+  }
+  .logoScene { padding: 18px 0 0; align-items: start; }
+  .emblem { width: 44px; }
+  #intro { max-width: 100%; }
+  .hero h1:not(.numberTitle) { font-size: clamp(2.7rem, 11vw, 4.6rem); margin-block: 16px; }
+  .hero .btn { padding: 0 13px; }
+  .hero .actions { margin-top: 18px; }
+
+  .controls { gap: 8px; }
+  .controls button { height: 42px; width: 42px; }
+  .track { width: 55px; }
+  #counter { margin-left: 4px; }
+
+  /* Chapter 0 */
+  .hero[data-chapter='0'] .stage { padding-top: 222px; }
+  .hero[data-chapter='0'] #film {
+    mask-image: linear-gradient(transparent, black 14% 83%, transparent);
+    -webkit-mask-image: linear-gradient(transparent, black 14% 83%, transparent);
+  }
+  .reel { width: min(57vw, 245px); }
+  .tile span { font-size: 1.1rem; }
+  .hero .numberTitle b { font-size: 6.6rem; }
+  .hero .numberTitle span { font-size: clamp(1.72rem, 8vw, 2.3rem); }
+  .hero[data-chapter='0'] p { max-width: none; margin-top: 8px; }
+  .numberTitle { margin: 5px 0; }
+  .hero[data-chapter='0'] .actions { gap: 7px; }
+  .hero[data-chapter='0'] .btn { padding: 0 10px; }
+
+  /* Chapter 1 */
+  .hero[data-chapter='1'] .stage { min-height: 670px; padding: 1.5rem 0 5.5rem; }
+  .hero[data-chapter='1'] #film { min-height: 500px; }
+  .tcsFive b { font-size: 7.6rem; }
+  .tcsFive span { font-size: 1.12rem; margin-left: -0.28em; margin-top: 1.7em; }
+  .autonomyShowcase { grid-template-columns: 1fr; gap: 1.5rem; justify-items: center; }
+  .orbitHub { width: min(76vw, 270px); }
+  .orbitNode { width: 64px; }
+  .orbitNode .nodeNum { width: 22px; height: 22px; font-size: 0.62rem; }
+  .autonomyBeat { align-items: center; text-align: center; }
+  .beatTitle { font-size: clamp(1.9rem, 8vw, 2.5rem); }
+  .beatDesc { font-size: 0.96rem; max-width: 28ch; }
+  .beatPips { gap: 8px; }
+  .pip { width: 24px; }
+
+  /* Anchor robot under hero on mobile */
+  #bot {
+    position: absolute;
+    top: calc(68px + var(--banner, 665px) - 73px);
+    bottom: auto;
+    right: 4%;
+  }
+
+  #greeting {
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  #guide { width: 48px; }
+}
+
+@media (max-width: 390px) {
+  .track { width: 34px; }
+  .controls { gap: 6px; }
+  .hero .btn { padding: 0 10px; }
+}
+
+@media (max-width: 370px) {
+  .bar .tools { gap: 8px; }
+  .bar .brand { font-size: 0.9rem; }
+  .brand img { width: 28px; }
+  .brand small { font-size: 0.43rem; }
+  .tools .btn { white-space: nowrap; font-size: 0.75rem; padding: 0 6px; }
+  .hero .btn { font-size: 0.8rem; padding: 0 9px; }
+}

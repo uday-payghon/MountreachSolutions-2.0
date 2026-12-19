@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mountreach Solutions | Software engineering and AI</title>
+    <meta name="description"
+        content="Explore software services for businesses and technical training for students with Mountreach Solution Pvt. Ltd. in Amravati, Maharashtra.">
+    <link rel="icon" href="assets/images/brand/mark.svg" type="image/svg+xml">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/motion.css?v=18">
+  <link rel="stylesheet" href="css/client-products.css?v=16">
+  <link rel="stylesheet" href="css/partners.css?v=18">
+  <link rel="stylesheet" href="css/ai-stage.css?v=19">
+
+  <!-- Scripts -->
+  <script defer src="js/app.js?v=21"></script>
+  <script defer src="js/motion.js?v=17"></script>
+  <script defer src="js/client-products.js?v=16"></script>
+  <script defer src="js/partners.js?v=18"></script>
+  <script defer src="js/ai-stage.js?v=19"></script>
+</head>
+
+<body id="home">
+    <header>
+        <div class="wrap bar">
+            <a class="brand" href="#home">
+                <img src="assets/images/brand/mark.svg" width="44" alt="">
+                <span>Mountreach<small>SOLUTIONS</small></span>
+            </a>
+
+            <nav id="nav" aria-label="Primary navigation">
+                <a class="active" href="#home">Home</a>
+                <details>
+                    <summary>Services</summary>
+                    <div class="menu" id="servicesMenu"></div>
+                </details>
+                <a href="#ai">AI Solutions</a>
+                <a href="products.html">Products</a>
+                <a href="workshops.html">Workshops</a>
+                <details>
+                    <summary>For Students</summary>
+                    <div class="menu">
+                        <button type="button" id="study">Explore courses</button>
+                        <button type="button" data-intern>Internships</button>
+                        <a href="https://www.mountreachsolution.com/verify" target="_blank" rel="noopener">Verify
+                            certificate</a>
+                    </div>
+                </details>
+                <a href="#about">About Us</a>
+            </nav>
+
+            <div class="tools">
+                <button type="button" id="search" aria-label="Search site">
+                    <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <circle cx="10" cy="10" r="7.5" />
+                        <path d="m16 16 6 6" />
+                    </svg>
+                </button>
+                <button type="button" class="btn" data-contact>Contact Us</button>
+                <button type="button" id="burger" aria-label="Toggle navigation" aria-expanded="false"
+                    aria-controls="nav">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Film Section -->
+        <section class="hero" aria-label="Mountreach highlights">
+            <canvas aria-hidden="true" id="lights"></canvas>
+            <div class="wrap stage">
+                <div id="film" aria-hidden="true">
+                    <div class="scene logoScene">
+                        <div class="emblem">
+                            <img src="assets/images/brand/mark.svg" alt="">
+                            <div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="intro" aria-live="off">
+                    <div class="label">Amravati’s First AI Company</div>
+                    <h1>Your idea.<br><span>Our creation.</span></h1>
+                    <p>Mountreach Solutions is the first AI company in Amravati — building web platforms, mobile apps and AI tools that help your team automate everyday work.</p>
+                    <div class="actions">
+                        <a class="btn" href="#services">Explore Services</a>
+                        <button type="button" class="btn ghost" data-contact>Discuss a Project</button>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button type="button" id="play" aria-label="Pause animation"></button>
+                    <button type="button" id="prev" aria-label="Previous slide"></button>
+                    <button type="button" id="next" aria-label="Next slide"></button>
+                    <span id="counter">01</span>
+                    <div class="track">
+                        <div></div>
+                    </div>
+                    03
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Partners & Collaborations (Dual-Row Opposing Marquee) -->
+        <section id="mr-partners" aria-labelledby="mpPartnersHeading">
+            <div class="mp-p-head">
+                <div class="mp-p-title-wrap">
+                    <div class="mp-p-eyebrow">Ecosystem &amp; Network</div>
+                    <h2 id="mpPartnersHeading" class="mp-p-heading">Our Partners &amp; Collaborations</h2>
+                    <p class="mp-p-subtitle">Connecting technology, innovation and education.</p>
+                </div>
+                <div class="mp-p-meta">
+                    <span class="mp-p-badge" title="Organizations shown without a confirmed MoU are preview/proposed collaborations">Proposed collaborations</span>
+                    <button type="button" id="mpPartnersToggle" class="mp-p-toggle" aria-pressed="false" aria-label="Pause partner logos marquee"></button>
+                </div>
+            </div>
+
+            <div class="mp-p-marquee">
+                <div class="mp-p-row-label">
+                    <span>Technology Companies &amp; Startups</span>
+                </div>
+                <div class="mp-p-viewport" aria-label="Technology companies and startups logos">
+                    <div class="mp-p-track is-rtl" id="mpTechTrack"></div>
+                </div>
+
+                <div class="mp-p-row-label">
+                    <span>Educational Institutions</span>
+                </div>
+                <div class="mp-p-viewport" aria-label="Educational institution emblems">
+                    <div class="mp-p-track is-ltr" id="mpEduTrack"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Client Products Section -->
+        <section id="mr-products" aria-labelledby="mp-heading">
+            <div class="mp-glow" aria-hidden="true"></div>
+            <div class="mp-hex" aria-hidden="true"></div>
+            <div class="mp-head">
+                <div>
+                    <h2 id="mp-heading" class="mp-heading">Our Client Products</h2>
+                    <p class="mp-subtitle">Explore the digital experiences, intelligent applications and enterprise solutions engineered by Mountreach Solutions.</p>
+                </div>
+                <span class="mp-disclosure">Sample demonstration projects — client names and products are fictional.</span>
+            </div>
+            <div class="mp-grid" id="mpGrid"></div>
+        </section>
+
+        <dialog id="mpModal" aria-labelledby="mpModalTitle">
+            <button type="button" class="mp-modal-close" aria-label="Close product details">×</button>
+            <div class="mp-modal-hero">
+                <img id="mpModalImg" src="assets/images/client-products/web.webp" alt="" loading="lazy">
+            </div>
+            <div class="mp-modal-body">
+                <div class="mp-modal-meta">
+                    <span id="mpModalClient"></span>
+                    <span class="mp-dot" aria-hidden="true"></span>
+                    <span id="mpModalCategory"></span>
+                </div>
+                <h3 id="mpModalTitle" class="mp-modal-title"></h3>
+                <p id="mpModalDesc" class="mp-modal-desc"></p>
+                <span class="mp-modal-features-label">Key Features</span>
+                <ul id="mpModalFeatures" class="mp-modal-features"></ul>
+                <div class="mp-modal-actions">
+                    <button type="button" id="mpModalCta" class="mp-modal-cta">Start a Similar Project →</button>
+                    <p class="mp-modal-note">Sample demonstration project</p>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- Services Section -->
+        <section class="wrap block" id="services">
+            <div class="label">What we do</div>
+            <div class="row">
+                <h2>Our services</h2>
+                <button type="button" id="expand" aria-expanded="false">View all services</button>
+            </div>
+            <div class="grid" id="cards"></div>
+        </section>
+
+        <!-- AI Solutions Section -->
+        <section id="ai">
+            <div class="wrap block split">
+                <div id="aiStage" aria-label="Interactive AI solutions visualization">
+                    <div class="ai-stage-top">
+                        <span class="ai-live-pill">AI Engine Active</span>
+                        <span class="ai-mode-badge" id="aiModeBadge">Ticket Routing</span>
+                    </div>
+                    <div class="ai-canvas-wrap">
+                        <canvas id="aiCanvas" aria-hidden="true"></canvas>
+                    </div>
+                    <div class="ai-stage-foot">
+                        <div class="ai-legend" id="aiLegend"></div>
+                        <div class="ai-mode-tabs" role="group" aria-label="Switch AI visualization">
+                            <button type="button" aria-pressed="true">Routing</button>
+                            <button type="button" aria-pressed="false">Forecast</button>
+                            <button type="button" aria-pressed="false">Monitor</button>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="label">AI solutions</div>
+                    <h2>What we build in the AI era</h2>
+                    <p>Explore three ways AI can help your team make decisions while keeping people in control.</p>
+                    <details open>
+                        <summary>Support ticket routing</summary>
+                        <p>Group incoming requests by topic and suggest the right team. A support lead reviews uncertain
+                            matches.</p>
+                    </details>
+                    <details>
+                        <summary>Demand forecasting</summary>
+                        <p>Use past orders to estimate demand for the coming weeks. Compare the forecast with actual
+                            sales before changing stock levels.</p>
+                    </details>
+                    <details>
+                        <summary>Equipment monitoring</summary>
+                        <p>Compare live sensor readings with typical patterns and flag unusual changes for a technician
+                            to investigate.</p>
+                    </details>
+                    <button type="button" class="btn" id="aiTalk">Discuss an AI project</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engineering Team Section (Animated Expertise Wave + Full Grid Toggle) -->
+        <section class="block teamSection" id="team">
+            <div class="wrap">
+                <div class="label">Our people</div>
+                <div class="row">
+                    <h2>Our engineering team</h2>
+                    <button type="button" id="allTeam" aria-expanded="false">View full team grid</button>
+                </div>
+            </div>
+            <div class="teamWaveMask" id="teamWaveWrap" aria-label="Mountreach engineering team showcase">
+                <div class="teamWaveTrack" id="teamWave"></div>
+            </div>
+            <div class="wrap">
+                <div id="people" hidden></div>
+            </div>
+        </section>
+
+        <!-- Client Feedback Section (Infinite Looping Showcase with Layered Ambient Background) -->
+        <section id="reviews" aria-labelledby="reviewsTitle">
+            <div class="reviewsAurora" aria-hidden="true"></div>
+            <div class="reviewsDots" aria-hidden="true"></div>
+            <div class="reviewsWatermarkLight" aria-hidden="true">
+                <span>CLIENT STORIES &nbsp;·&nbsp; MOUNTREACH SOLUTIONS &nbsp;·&nbsp; CLIENT STORIES &nbsp;·&nbsp;</span>
+            </div>
+
+            <div class="wrap reviewsInner">
+                <div class="reviewsHeader">
+                    <div>
+                        <div class="label">Client feedback</div>
+                        <h2 id="reviewsTitle">See what ratings our clients give us</h2>
+                        <p class="reviewsLead">
+                            Honest feedback from <strong>500+ clients across India</strong> and
+                            <strong>50+ international clients worldwide</strong> who build with Mountreach Solutions.
+                        </p>
+                    </div>
+
+                    <div class="reviewsSummaryLight" aria-label="Overall client rating summary">
+                        <div class="summaryScore">
+                            <strong id="avgRating">4.5</strong>
+                            <div>
+                                <div class="svgStars big" id="avgStars" aria-label="4.5 out of 5 stars"></div>
+                                <span>Average client rating</span>
+                            </div>
+                        </div>
+                        <div class="summaryStats">
+                            <div><strong>500+</strong><span>India</span></div>
+                            <div><strong>50+</strong><span>Worldwide</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seamless Infinite Looping Marquee -->
+            <div class="reviewsLoopWrap" id="reviewsLoopWrap" aria-label="Looping client testimonials">
+                <div class="reviewsLoopTrack" id="reviewsLoopTrack"></div>
+            </div>
+
+            <!-- Expandable Full Grid (toggled by View all 15 reviews) -->
+            <div class="wrap reviewsInner">
+                <div class="reviewsGrid" id="reviewsGrid" hidden></div>
+
+                <div class="reviewsControls">
+                    <button type="button" class="reviewsLoopBtn" id="revLoopToggle" aria-pressed="false" aria-label="Pause reviews loop">
+                        <span class="revLoopIcon" aria-hidden="true">❚❚</span>
+                        <span>Pause loop</span>
+                    </button>
+                    <button type="button" class="reviewsToggle" id="revShowAll" aria-expanded="false">View all 15 reviews</button>
+                </div>
+
+                <!-- Team Trust Strip -->
+                <div class="reviewsTeamBridge">
+                    <div class="bridgeAvatars" aria-hidden="true">
+                        <img src="assets/images/team/person0.webp" alt="">
+                        <img src="assets/images/team/person2.webp" alt="">
+                        <img src="assets/images/team/person5.webp" alt="">
+                        <img src="assets/images/team/person6.webp" alt="">
+                        <img src="assets/images/team/person19.webp" alt="">
+                        <span>+15</span>
+                    </div>
+                    <div class="bridgeCopy">
+                        <strong>Delivered by 20+ Mountreach engineers &amp; mentors</strong>
+                        <span>Amravati’s first AI company — from concept &amp; architecture to launch and support.</span>
+                    </div>
+                    <div class="bridgeActions">
+                        <a class="bridgeGhost" href="#team">Meet the team</a>
+                        <button type="button" class="btn" data-contact>Start a project →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section (Premium Brand Story with Animated Backdrop & Watermark) -->
+        <section id="about" aria-labelledby="aboutTitle">
+            <div class="aboutBg" aria-hidden="true"></div>
+            <div class="aboutWatermark" aria-hidden="true">
+                <span>MOUNTREACH SOLUTIONS &nbsp;·&nbsp; BUILD WITH US &nbsp;·&nbsp; MOUNTREACH SOLUTIONS &nbsp;·&nbsp;</span>
+            </div>
+            <div class="wrap block split aboutLayout">
+                <div class="aboutContent">
+                    <div class="label">About us</div>
+                    <h2 id="aboutTitle">Meet <span>Mountreach</span></h2>
+                    <p>Mountreach Solution Pvt. Ltd. is a software development and technical training company based in Amravati, Maharashtra — partnering with ambitious businesses and future-ready engineers.</p>
+                    <p>Our engineering team designs scalable web platforms, mobile apps, custom ERP workflows and human-centered AI tools. Through live cohorts, internships and academic MoUs, we turn students into confident builders using the exact same stack.</p>
+
+                    <div class="aboutMetrics" aria-label="Company highlights">
+                        <div><strong>500+</strong><span>Clients in India</span></div>
+                        <div><strong>50+</strong><span>Global clients</span></div>
+                        <div><strong>20+</strong><span>Engineers &amp; mentors</span></div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" data-contact class="btn">Talk to our team</button>
+                        <a class="aboutLink" href="products.html">Explore Products &amp; Cohorts →</a>
+                    </div>
+                </div>
+
+                <div class="aboutMedia">
+                    <div class="aboutRing" aria-hidden="true"></div>
+                    <article class="ceoCard" aria-label="Nikhil Shende, Founder and CEO">
+                        <div class="ceoPhotoWrap">
+                            <img src="assets/images/team/ceo.jpg" alt="Nikhil Shende, Founder and CEO of Mountreach Solutions" loading="lazy">
+                            <span class="ceoRolePill">Founder &amp; CEO</span>
+                        </div>
+                        <div class="ceoInfo">
+                            <div class="ceoHeader">
+                                <div>
+                                    <h3>Nikhil Shende</h3>
+                                    <p class="ceoTitle">Mountreach Solution Pvt. Ltd.</p>
+                                </div>
+                                <div class="ceoActions">
+                                    <button type="button" class="ceoContact" data-contact aria-label="Contact Mountreach Solutions">
+                                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                            <polyline points="22,6 12,13 2,6" />
+                                        </svg>
+                                        <span>Contact</span>
+                                    </button>
+                                    <a class="ceoLinkedin" href="https://www.linkedin.com/in/nikhil-shende-35852713b/" target="_blank" rel="noopener" aria-label="Nikhil Shende on LinkedIn">
+                                        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                                        </svg>
+                                        <span>LinkedIn</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ceoContactMeta">
+                                <a href="tel:+918208187488">+91 82081 87488</a>
+                                <span aria-hidden="true">·</span>
+                                <a href="mailto:mountreachsolution@gmail.com">mountreachsolution@gmail.com</a>
+                            </div>
+                            <p class="ceoBio">Leading Mountreach Solutions in Amravati — building scalable software, practical AI tools, and industry-ready engineering talent.</p>
+                        </div>
+                    </article>
+                    <div class="aboutFloat top" aria-hidden="true">
+                        <span class="floatDot"></span>
+                        <div>
+                            <strong>Amravati, Maharashtra</strong>
+                            <small>Software &amp; AI Hub</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="footerGrid">
+                <div class="footerBrand">
+                    <a class="footerLogo" href="index.html">
+                        <img src="assets/images/brand/mark.svg" width="38" alt="">
+                        <span>Mountreach<small>SOLUTIONS</small></span>
+                    </a>
+                    <p class="footerTagline">Software engineering, AI automation and hands-on technical training in
+                        Amravati, Maharashtra.</p>
+                    <p class="footerCopy">© 2026 Mountreach Solution Pvt. Ltd. All rights reserved.</p>
+                </div>
+
+                <div class="footerCol">
+                    <h3>Learning</h3>
+                    <a href="products.html">Products &amp; Cohorts</a>
+                    <a href="workshops.html">Workshops</a>
+                    <button type="button" data-intern>Internships</button>
+                    <a href="https://www.mountreachsolution.com/verify" target="_blank" rel="noopener">Verify
+                        Certificate</a>
+                </div>
+
+                <div class="footerCol">
+                    <h3>Company</h3>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#services">Our Services</a>
+                    <a href="index.html#ai">AI Solutions</a>
+                    <a href="index.html#team">Our Team</a>
+                    <a href="index.html#reviews">Client Reviews</a>
+                    <a href="index.html#about">About Us</a>
+                </div>
+
+                <div class="footerCol">
+                    <h3>Contact</h3>
+                    <a href="mailto:mountreachsolution@gmail.com">mountreachsolution@gmail.com</a>
+                    <a href="tel:+918208187488">+91 82081 87488</a>
+                    <p class="footerMuted">Amravati, Maharashtra, India</p>
+                    <button type="button" data-contact>Discuss a Project →</button>
+                </div>
+            </div>
+
+            <div class="footerBottom">
+                <span>Built by Mountreach Solutions Engineering</span>
+                <a href="#home">Back to top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Robot Guide -->
+    <aside id="bot">
+        <div id="greeting">
+            <button type="button" id="hello">Hello there!</button>
+            <button type="button" id="dismiss" aria-label="Dismiss greeting">×</button>
+        </div>
+        <button type="button" id="guide" aria-label="Open Mountreach robot guide" aria-expanded="false">
+            <svg viewBox="0 0 92 96" aria-hidden="true">
+                <defs>
+                    <linearGradient id="shell" x2=".3" y2="1">
+                        <stop stop-color="white" />
+                        <stop offset=".65" stop-color="#ebf6ff" />
+                        <stop offset="1" stop-color="#91bcfc" />
+                    </linearGradient>
+                </defs>
+                <path d="M46 24V10" stroke="#2460de" stroke-width="4" />
+                <circle cx="46" cy="8" r="6" fill="#00c6ff" stroke="#fff" stroke-width="2" />
+                <g fill="url(#shell)" stroke="#145ada" stroke-width="2">
+                    <rect x="4" y="32" width="84" height="22" rx="10" fill="#2977ff" />
+                    <rect x="26" y="60" width="40" height="32" rx="16" />
+                    <rect x="10" y="17" width="72" height="52" rx="24" />
+                    <rect x="19" y="26" width="54" height="34" rx="16" fill="#071e48" />
+                    <ellipse cx="73" cy="76" rx="7" ry="12" transform="rotate(-25 73 76)" />
+                    <ellipse cx="16" cy="72" rx="7" ry="12" transform="rotate(-35 16 72)" />
+                </g>
+                <g fill="#51eeff" class="eyes">
+                    <rect x="30" y="35" width="7" height="12" rx="4" />
+                    <rect x="55" y="35" width="7" height="12" rx="4" />
+                </g>
+                <path d="M40 49q6 6 12 0" stroke="#51eeff" stroke-width="2.6" fill="none" stroke-linecap="round" />
+                <path d="m36 83 6-10 4 6 4-6 6 10h-5l-1-3-4 6-4-6-1 3Z" fill="#1057e8" />
+            </svg>
+        </button>
+    </aside>
+
+    <!-- Reusable Modal Dialog -->
+    <dialog aria-labelledby="title">
+        <button type="button" id="close" aria-label="Close">×</button>
+        <div id="body"></div>
+    </dialog>
+</body>
+
+</html>
